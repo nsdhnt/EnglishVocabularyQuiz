@@ -14,10 +14,11 @@ html{
 .gridWrap{
     display: grid;
     grid-template-columns: 300px 1fr;
-    height: 100vh;
-    /* grid-template-rows: 100vh; */
+    /* height: 100vh; */
+    grid-template-rows: 100vh;
     grid-template-areas:
     "nav main";
+    overflow: hidden;
     /* min-height: 100vh; */
 }
 
@@ -26,6 +27,7 @@ nav{
     grid-area: nav;
     background-color: #B39C39;
     ul{
+        width: 100%;
         /* margin-top: 20px; */
         li{
             &:first-child{
@@ -59,12 +61,11 @@ nav{
 }
 
 .content{
-    height: 100%;
     overflow-y: auto;
     grid-area: main;
     background-color: #0585C0;
     color: white;
-    padding: 30px 0 0 80px;
+    padding: 50px 0 50px 80px;
     h1{
         font-size: 4.8rem;
     }
@@ -72,24 +73,25 @@ nav{
         font-size: 2.4rem;
     }
     .tabBtn{
-        width: 85%;
+        max-width: 1040px;
         /* height: 94px; */
         border-radius: 20px 20px 0 0;
         background: linear-gradient(to bottom, #AFAFAF 50%, #fff 50%);
+        background-size: 100% 120%;
         ul{
             margin-top: 40px;
             display: flex;
-            li{
-                font-size: 2.4rem;
+            .tabItem{
                 width: 520px;
                 height: 94px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                border-radius: 20px 20px 0 0;
+                border-radius: 20px 20px 0 20px;
                 background-color: #AFAFAF;
                 color: #636363;
                 font-size: 3rem;
+                cursor: pointer;
             }
             .tabItem.active{
                 background-color: #fff;
@@ -104,7 +106,7 @@ nav{
     .tabPanel.active{
         display: block;
         background-color: #fff;
-        width: 85%;
+        max-width: 1040px;
         color: black;
         border-radius: 0 0 20px 20px;
         section{
